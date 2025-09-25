@@ -13,7 +13,7 @@
             <th>Nb justificatifs</th>
             <th>Montant validé</th>
             <th>Etat</th>
-            <th></th>
+            <th>Modifier</th>
         </tr>
         </thead>
         @foreach($fiches as $frais)
@@ -23,6 +23,7 @@
                 <td>{{ $frais->nbjustificatifs }}</td>
                 <td>{{ $frais->montantvalide }}</td>
                 <td>{{ $frais->id_etat }}</td>
+                <td><a href="{{url('/editerFrais/'.$frais->id_frais)}}"> 🖍</a></td>
             </tr>
         @endforeach
     </table>

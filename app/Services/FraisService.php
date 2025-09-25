@@ -12,4 +12,10 @@ class  FraisService{
     public function saveFrais($frais){
         $frais->save();
     }
+
+    public function getFrais($id)
+    {
+        $frais = Frais::query()->find($id);
+        return $frais;
+    }
 }

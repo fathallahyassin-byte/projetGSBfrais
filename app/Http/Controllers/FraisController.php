@@ -16,8 +16,18 @@ class FraisController
     public function addFrais(){
         return view ('formFrais');
     }
-    public function validFrais(Request $request){
-        $frais = new Frais();
+    public function validFrais(Request $request)
+    {
+        $id = request('id');
+        if ($id) {
+            $service = new FraisService();
+            $frais = $service->getFrais($id);
+        } else{
+            $frais = new Frais();
+            $service = new FraisService();
+
+        }
+
 
         $frais->id_visiteur       = session('id_visiteur');
         $frais->anneemois         = $request->input('mois');
@@ -26,10 +36,14 @@ class FraisController
         $frais->id_etat           = $request->input('etat');
         $frais->datemodification  = date("Y-m-d");
 
-        $service = new FraisService();
         $service->saveFrais($frais);
 
         return redirect(url('/listerFrais'));
 
+    }
+    public function editFrais($id){
+        $service = new FraisService();
+        $frais = $service->getFrais($id);
+        return view('formFrais', compact('frais'));
     }
 }
