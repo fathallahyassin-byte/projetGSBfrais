@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/assets/css/bootstrap.css">
     <link rel="stylesheet" href="/assets/js/bootstrap.js">
     <link rel="stylesheet" href="/assets/css/gsb.css">
+    <link rel="stylesheet" href="/assets/icons/bootstrap-icons.css">
 
 </head>
 
@@ -30,10 +31,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url('/ajouterFrais') }}">Ajouter</a>
                     </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url('/ajouterFrais') }}">Ajouter</a>
+                        </li>
                 </ul>
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url('/deconnecter') }}">Se déconnecter</a>
+                        <a class="nav-link" href="{{ url('/deconnecter') }}">({{session('visiteur')}})  Se déconnecter</a>
                     </li>
                 </ul>
 
