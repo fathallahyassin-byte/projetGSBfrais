@@ -32,7 +32,9 @@
             <div class="form-group">
                 <label class="col-md-3">Montant saisi</label>
                 <div class="col-md-6">
-                    <input type="number" name="total" class="form-control " min="0" step="0.01" value="" disabled>
+                    {{-- Calculé : somme des frais hors forfait de la fiche (pas stocké dans FRAIS) --}}
+                    <input type="number" name="total" class="form-control" min="0" step="0.01"
+                           value="{{ number_format($montantSaisi ?? 0, 2, '.', '') }}" readonly>
                 </div>
                 <div class="col-md-12 col-md-offset-3">
                     <a href="{{url('/listerFraisHF/'.$frais->id_frais)}}" class="btn btn-info @if(!$frais->id_frais) disabled @endif">Frais hors forfait</a>

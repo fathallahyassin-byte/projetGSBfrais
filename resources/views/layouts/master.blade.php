@@ -4,8 +4,8 @@
 <head>
     <title>GSB Frais</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/assets/css/bootstrap.css">
-    <link rel="stylesheet" href="/assets/js/bootstrap.js">
     <link rel="stylesheet" href="/assets/css/gsb.css">
     <link rel="stylesheet" href="/assets/icons/bootstrap-icons.css">
 
@@ -31,9 +31,12 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url('/ajouterFrais') }}">Ajouter</a>
                     </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ url('/ajouterFrais') }}">Ajouter</a>
+                        {{--<li class="nav-item">
+                            <a class="nav-link" href="{{ url('/mission4') }}">Mission 4</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('visiteurs.index') }}">Visiteurs</a>
+                        </li>--}}
                 </ul>
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
@@ -57,7 +60,7 @@
 <div class="container">
     @yield('content')
 </div>
-<script src="../../../public/assets/js/bootstrap.js"></script>
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

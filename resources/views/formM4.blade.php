@@ -48,8 +48,6 @@
                 </div>
             </div>
         </form>
-
-        {{-- Affectation / modification / suppression région + secteur pour un visiteur --}}
         <h2>Affectation d'un visiteur</h2>
         <form method="POST"
               action="{{ isset($visiteur) ? route('visiteurs.update', $visiteur->id) : route('visiteurs.store') }}">

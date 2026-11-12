@@ -20,7 +20,7 @@ class FraisController
         $id_visiteur = session('id_visiteur');
         $fiches = $service->getListFrais($id_visiteur);
         $serviceHF = new FraisHFService();
-        return view('listFrais', compact('fiches'));
+        return view('listFrais', compact('fiches', 'serviceHF'));
     }catch (Exception $exception){
 return view('error',compact('exception'));
 }
@@ -72,9 +72,10 @@ return view('error',compact('exception'));
             $etats =$service->getListEtats();
         $service = new FraisService();
         $frais = $service->getFrais($id);
+            $montantSaisi = (new FraisHFService())->getTotalHF($id);
             $erreur=Session::get('erreur');
             Session::remove('erreur');
-        return view('formFrais', compact('frais','etats','erreur'));
+        return view('formFrais', compact('frais','etats','erreur','montantSaisi'));
         }catch (Exception $exception){
 
             return view('error',compact('exception'));

@@ -24,4 +24,9 @@ Route::get('/ajouterFraisHF/{id}' ,[FraisHFController::class, 'addFraisHF'])->na
 Route::get('/editerFraisHF/{idHF}' ,[FraisHFController::class, 'editFraisHF'])->name('editFraisHF');
 Route::post('/validerFraisHF' ,[FraisHFController::class, 'validFraisHF'])->name('validFraisHF');
 Route::get('supprimerFraisHF/{idHF}' ,[FraisHFController::class, 'removeFraisHF'])->name('removeFraisHF');
-Route::
+Route::get('/listerVisiteurs' ,[VisiteurController::class, 'recherche']);
+Route::resource('visiteurs', VisiteurController::class)->except(['show']);
+Route::get('/mission4',[VisiteurController::class, 'recherche']);
+Route::get('visiteurs/region/{idRegion}', [VisiteurController::class, 'parRegion'])
+    ->name('visiteurs.parRegion');
+

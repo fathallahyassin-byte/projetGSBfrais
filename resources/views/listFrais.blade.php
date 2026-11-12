@@ -18,17 +18,21 @@
             <th>Modifier</th>
         </tr>
         </thead>
-        @foreach($fiches as $frais)
+        <tbody>
+        @forelse($fiches as $frais)
             <tr>
                 <td>{{ $frais->anneemois }}</td>
                 <td>{{$frais->titre}}</td>
                 <td>{{$frais->datemodification}}</td>
-                <td>{{ \App\Services\ServiceFraisHF::getTotalHF($frais->id) }}</td>
+                <td>{{ $serviceHF->getTotalHF($frais->id_frais) }}</td>
                 <td>{{ $frais->nbjustificatifs }}</td>
                 <td>{{ $frais->montantvalide }}</td>
                 <td>{{ $frais->lib_etat }}</td>
                 <td><a href="{{url('/editerFrais/'.$frais->id_frais)}}"> 🖍</a></td>
             </tr>
-        @endforeach
+        @empty
+            <tr><td colspan="8" class="text-center text-muted">Aucune fiche de frais pour ce visiteur</td></tr>
+        @endforelse
+        </tbody>
     </table>
 @endsection
