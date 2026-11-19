@@ -14,6 +14,7 @@ class  FraisService{
             ->select('frais.*','etat.lib_etat')
             ->join('etat','etat.id_etat','=','frais.id_etat')
             ->where('id_visiteur','=',$id_visiteur)
+            ->orderBy('datemodification', 'desc')
             ->get();
         return $liste;} catch(QueryException $exception) {
             $userMessage = "Erreur d'accès à la base de données";
@@ -63,9 +64,16 @@ class  FraisService{
         }
 
     }
-    public function deleteFrais($id){
+    public function deleteFrais($id, $id_visiteur){
         try{
-        $frais = Frais::query()->find($id);
+        // On ne supprime que les fiches du visiteur connecté
+        $frais = Frais::query()
+            ->where('id_frais', '=', $id)
+            ->where('id_visiteur', '=', $id_visiteur)
+            ->first();
+        if (!$frais) {
+            throw new UserException("Fiche de frais introuvable", "Fiche $id introuvable pour le visiteur $id_visiteur", 404);
+        }
         $frais->delete();
         } catch(QueryException $exception) {
             if ($exception->getCode() == 23000){

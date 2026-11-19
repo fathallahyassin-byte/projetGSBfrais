@@ -1,16 +1,22 @@
-<p>Désolé, une erreur technique empêche le bon fonctionnement du site !</p>
+@extends('layouts.master')
 
-@if (is_a($exception, '\App\Exceptions\UserException'))
-    <p>{{ $exception->getUserMessage() }}</p>
-@endif
+@section('content')
+    <div class="alert alert-danger" role="alert">
+        <p>Désolé, une erreur technique empêche le bon fonctionnement du site !</p>
 
-<p>Veuillez réessayer plus tard...</p>
+        @if (is_a($exception, '\App\Exceptions\UserException'))
+            <p>{{ $exception->getUserMessage() }}</p>
+        @endif
 
-@if (env('APP_DEBUG') && isset($exception))
-    <hr>
-    <p><b>Type :</b> {{ get_class($exception) }}</p>
-    <p><b>Message :</b> {{ $exception->getMessage() }}</p>
-    <p><b>Code :</b> {{ $exception->getCode() }}</p>
-    <p><b>Fichier :</b> {{ $exception->getFile() }}</p>
-    <p><b>Ligne :</b> {{ $exception->getLine() }}</p>
-@endif
+        <p>Veuillez réessayer plus tard...</p>
+
+        @if (env('APP_DEBUG') && isset($exception))
+            <hr>
+            <p><b>Type :</b> {{ get_class($exception) }}</p>
+            <p><b>Message :</b> {{ $exception->getMessage() }}</p>
+            <p><b>Code :</b> {{ $exception->getCode() }}</p>
+            <p><b>Fichier :</b> {{ $exception->getFile() }}</p>
+            <p><b>Ligne :</b> {{ $exception->getLine() }}</p>
+        @endif
+    </div>
+@endsection

@@ -15,7 +15,7 @@
             <th>Nb justificatifs</th>
             <th>Montant validé</th>
             <th>Etat</th>
-            <th>Modifier</th>
+            <th></th>
         </tr>
         </thead>
         <tbody>
@@ -28,7 +28,7 @@
                 <td>{{ $frais->nbjustificatifs }}</td>
                 <td>{{ $frais->montantvalide }}</td>
                 <td>{{ $frais->lib_etat }}</td>
-                <td><a href="{{url('/editerFrais/'.$frais->id_frais)}}"> 🖍</a></td>
+                <td><a href="{{ url('/editerFrais/'.$frais->id_frais) }}">Modifier</a></td>
             </tr>
         @empty
             <tr><td colspan="8" class="text-center text-muted">Aucune fiche de frais pour ce visiteur</td></tr>

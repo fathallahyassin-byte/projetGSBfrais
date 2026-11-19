@@ -83,14 +83,19 @@ return view('error',compact('exception'));
     }
     public function removeFrais($id){
         try{
+            if (!session('id_visiteur')) {
+                return redirect(url('/connecter'));
+            }
             $service = new FraisService();
-            $service->deleteFrais($id);
+            $service->deleteFrais($id, session('id_visiteur'));
             return redirect(url('/listerFrais'));
 
         }catch (Exception $exception){
             if($exception->getCode()==23000){
                 Session::put('erreur', $exception->getUserMessage());
                 return redirect(url('/editerFrais/'.$id));
+            }elseif($exception->getCode()==404){
+                return redirect(url('/listerFrais'));
             }else{
 return view('error',compact('exception'));}
 }
